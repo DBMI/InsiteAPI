@@ -124,12 +124,12 @@ class InSiteAPI(threading.Thread):
             status_fn=self.__report_fn,
         )
 
-        # Insert dummy value in __token.
-        self.__token = ""
-
         # Get the authorization we need.
         self.__log.info("Getting authorization via the GCloudTools object.")
         self.__gcloud_mgr.run()
+
+        # Get token.
+        self.__token = self.__gcloud_mgr.get_token()
 
     def __build_line(self, d: dict) -> list:
         """
