@@ -117,7 +117,7 @@ class GCloudTools(threading.Thread):
         threading.Thread.__init__(self)
         self.__aou_package: AouPackage = aou_package
         self.__log: logging.Logger = log
-        self.__status_fn: Callable[str] | None = status_fn
+        self.__status_fn: Callable[[str], None] | None = status_fn
 
         # Ensure the path to the token file exists.
         file_path: Path = Path(self.__aou_package.token_file)
